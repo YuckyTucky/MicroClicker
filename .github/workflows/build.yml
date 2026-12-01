@@ -23,6 +23,7 @@ jobs:
           set +e
           unzip -q *.zip -d proj
           cd proj
+          sed -i 's/ctx.dp(18)/context.dp(18)/' app/src/main/java/com/microclicker/service/Overlays.kt
           gradle assembleDebug --stacktrace --no-daemon > ../build.log 2>&1
           echo "status=$?" >> "$GITHUB_OUTPUT"
           exit 0
